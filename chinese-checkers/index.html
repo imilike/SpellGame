@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>跳跳棋 · Chinese Checkers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">✦</span>
+        <div>
+          <h1>跳跳棋</h1>
+          <span class="subtitle" id="rule-badge">经典邻跳 · 2人对战</span>
+        </div>
+      </div>
+
+      <div class="turn-pill" id="turn-pill">
+        <span class="turn-dot" id="turn-dot"></span>
+        <span id="turn-text">红方回合</span>
+        <span class="turn-moves" id="turn-moves">第 1 步</span>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn btn-ghost" id="btn-undo" title="悔棋 (Z)">
+          <span>↩</span><span class="btn-label">悔棋</span>
+        </button>
+        <button class="btn btn-ghost" id="btn-hint" title="走法提示 (H)">
+          <span>💡</span><span class="btn-label">提示</span>
+        </button>
+        <button class="btn btn-ghost" id="btn-sound" title="音效开关">
+          <span id="sound-icon">🔊</span>
+        </button>
+        <button class="btn btn-primary" id="btn-new">
+          <span>⚙</span><span class="btn-label">新对局</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Area -->
+    <main class="stage">
+      <!-- Board Canvas -->
+      <div class="board-wrap">
+        <canvas id="board-canvas"></canvas>
+        <div class="toast" id="toast" aria-live="polite"></div>
+      </div>
+
+      <!-- Side Panel: Player Status & Tips -->
+      <aside class="side-panel">
+        <section class="panel-card">
+          <h2 class="panel-title">玩家进度</h2>
+          <ul class="player-list" id="player-list"></ul>
+        </section>
+
+        <section class="panel-card rules-card">
+          <h2 class="panel-title">操作说明</h2>
+          <ul class="tips-list">
+            <li>点击己方棋子，高亮显示所有可到达位置</li>
+            <li>悬停目标孔位可预览<strong>连跳轨迹</strong></li>
+            <li>将全部 <strong>10 颗</strong>棋子率先移入对面星角即获胜</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Setup Modal -->
+  <div class="modal-backdrop hidden" id="setup-modal" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="setup-title">对局设置</h2>
+        <button class="icon-close" id="btn-close-setup" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="field-group">
+          <label class="field-label">玩家人数</label>
+          <div class="segmented" id="seg-players">
+            <button type="button" data-value="2" class="active">2人</button>
+            <button type="button" data-value="3">3人</button>
+            <button type="button" data-value="4">4人</button>
+            <button type="button" data-value="6">6人</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">对战模式</label>
+          <div class="segmented" id="seg-mode">
+            <button type="button" data-value="ai" class="active">人机对战</button>
+            <button type="button" data-value="local">本地多人</button>
+          </div>
+        </div>
+
+        <div class="field-group" id="group-difficulty">
+          <label class="field-label">电脑难度</label>
+          <div class="segmented" id="seg-difficulty">
+            <button type="button" data-value="easy">简单</button>
+            <button type="button" data-value="normal" class="active">普通</button>
+            <button type="button" data-value="hard">困难</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">跳跃规则</label>
+          <div class="segmented" id="seg-rule">
+            <button type="button" data-value="classic" class="active">经典邻跳</button>
+            <button type="button" data-value="long">远距大跳</button>
+          </div>
+          <p class="field-hint" id="rule-desc">经典规则：跳过相邻的一颗棋子落到其正后方空位，支持连续跳跃。</p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btn-cancel-setup">取消</button>
+        <button class="btn btn-primary" id="btn-start-game">开始对局</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Victory Modal -->
+  <div class="modal-backdrop hidden" id="victory-modal" role="dialog" aria-modal="true">
+    <div class="modal-card victory-card">
+      <div class="victory-crown" aria-hidden="true">🏆</div>
+      <h2 id="victory-title">红方获胜！</h2>
+      <p class="victory-sub" id="victory-sub">共耗时 32 步，全部棋子顺利抵达对面阵营！</p>
+      <div class="modal-footer victory-actions">
+        <button class="btn btn-ghost" id="btn-victory-setup">更改设置</button>
+        <button class="btn btn-primary" id="btn-victory-rematch">再来一局</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

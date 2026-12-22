@@ -1,0 +1,11 @@
+{
+  "name": "spell-game-pvz-grade4",
+  "version": "1.0.0",
+  "description": "Cocos Creator 3.8 PVZ-style English Adventure for Grade 4 Semester 1 (Xiangshao Edition)",
+  "creator": {
+    "version": "3.8.4"
+  },
+  "scripts": {
+    "preview": "python3 -m http.server 8080"
+  }
+}

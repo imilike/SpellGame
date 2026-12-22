@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>植物大战僵尸 · 湘少版四年级上册英语大冒险</title>
+  <link rel="stylesheet" href="./style.css?v=20261222_27" />
+</head>
+<body>
+  <!-- ================= 10 关大地图主界面 ================= -->
+  <section id="map-screen" class="screen active">
+    <header class="map-header">
+      <div class="brand-title">
+        <div class="brand-badge">🌻</div>
+        <div>
+          <h1>植物大战僵尸 · 四年级英语大冒险</h1>
+          <p>湘少版小学英语四年级上册（Unit 1 ~ Unit 10 同步课文词库）</p>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="pill-stat" title="闯关进度总星数">🏆 进度：<span id="total-stars">0</span> / 30</div>
+        <div class="pill-stat" style="border-color:#ffd43b;background:rgba(240,140,0,0.35);" title="通关可反复赚取星星币，去商店买强力植物与道具！">⭐ 星星币：<span id="star-coins">0</span></div>
+        <button class="btn btn-orange" id="btn-shop">🛒 星星商店</button>
+        <button class="btn btn-green" id="btn-howto">❓ 怎么玩</button>
+        <button class="btn btn-blue" id="btn-flashcards">🃏 单词闪卡 (<span id="gold-cards-count">0</span>)</button>
+        <button class="btn btn-ghost" id="btn-mute-map">🔊 声音开</button>
+      </div>
+    </header>
+
+    <div class="howto-strip">
+      <span>🎯 <b>玩法简介：</b>点击关卡选择 <b>⭐1星(翻译) / ⭐⭐2星(填空) / ⭐⭐⭐3星(拼写)</b> 出战，集齐 3 星解锁下一单元！通关赚 ⭐ 星星币去 <b>🛒 星星商店</b> 解锁王牌道具！</span>
+    </div>
+
+    <main id="unit-grid" class="unit-grid"></main>
+  </section>
+
+  <!-- ================= 战斗主界面 ================= -->
+  <section id="battle-screen" class="screen">
+    <div class="battle-hud">
+      <div class="hud-left">
+        <div class="sun-box">
+          <div class="sun-icon">☀️</div>
+          <div class="sun-val" id="sun-count">150</div>
+        </div>
+        <div class="star-coin-box" title="当前可用星星币，点击右侧灰色道具卡可直接花星星永久解锁！">
+          <div class="sc-icon">⭐</div>
+          <div class="sc-val" id="battle-star-coins">0</div>
+        </div>
+        <div id="plant-cards" class="plant-cards" title="点击灰色卡片花星星解锁；3连击抽中后右下角出现数字即可点击亲手投放！"></div>
+      </div>
+
+      <div class="hud-right">
+        <div class="stat-pill" title="本局实时英语答题统计">
+          <span class="st-ok">✅ <b id="hud-correct">0</b></span>
+          <span class="st-err">❌ <b id="hud-wrong">0</b></span>
+          <span class="st-acc">🎯 <b id="hud-acc">--</b></span>
+          <span class="st-err-rate">⚠️ <b id="hud-err-rate">--</b></span>
+        </div>
+
+        <div class="wave-box">
+          <div class="wave-label">
+            <span id="battle-unit-label">Unit 1</span>
+            <span id="wave-progress-text">0 / 10</span>
+          </div>
+          <div class="wave-track">
+            <div id="wave-fill" class="wave-fill"></div>
+          </div>
+        </div>
+
+        <div id="combo-badge" class="combo-badge">
+          <div id="combo-num" class="cb-num">0</div>
+          <div id="combo-lbl" class="cb-lbl">COMBO</div>
+        </div>
+
+        <button id="btn-mute-battle" class="btn btn-ghost">🔊</button>
+        <button id="btn-exit-battle" class="btn btn-orange">🗺️ 地图</button>
+      </div>
+    </div>
+
+    <div class="stage-wrap">
+      <canvas id="game-canvas" width="1280" height="540"></canvas>
+      <div id="banner-toast" class="banner-toast">准备迎接第一波僵尸！</div>
+      <!-- 答对瞬间中央单词强化教学奖励卡 -->
+      <div id="teach-card" class="teach-card" aria-live="polite">
+        <div id="teach-cheer" class="teach-cheer">🎉 恭喜你答对了！+25☀️ 自动出兵！</div>
+        <div id="teach-letters" class="teach-letters"></div>
+        <div id="teach-meaning" class="teach-meaning">🏫 学校 · /skuːl/</div>
+      </div>
+    </div>
+
+    <!-- 底部英语能量操作台（全居中一体化布局） -->
+    <div class="quiz-dock">
+      <div class="quiz-center-hub">
+        <div class="quiz-top-row">
+          <button id="btn-speak" class="speak-btn" title="朗读单词发音（快捷键 Space）">🔊</button>
+          <button id="btn-slow-speed" class="btn btn-ghost btn-sm" title="切换正常/慢速跟读发音">🐇 正常语速</button>
+          <div class="prompt-inline">
+            <span id="quiz-mode-tag" class="mode-tag">听音看义选词</span>
+            <span id="quiz-cn" class="cn-meaning">🏫 学校</span>
+            <span id="quiz-phonetic" class="phonetic">/skuːl/</span>
+          </div>
+          <div id="spell-slots" class="spell-slots"></div>
+          <div class="quiz-inline-actions">
+            <button id="btn-ult" class="btn btn-ult" disabled title="连续答对10题即可释放全屏英语星光雨！(快捷键 Enter)">⚡ 星光雨 0/10</button>
+            <button id="btn-hint" class="btn btn-blue btn-sm" title="重新朗读当前单词发音（快捷键 Space）">🔊 再读一次</button>
+            <button id="btn-clear-spell" class="btn btn-ghost btn-sm">↩️ 重拼</button>
+          </div>
+        </div>
+
+        <div id="quiz-workspace" class="quiz-workspace">
+          <div id="quiz-buttons" class="quiz-buttons"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 结算弹窗 ================= -->
+  <div id="result-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <h2 id="result-title">🎉 关卡胜利！</h2>
+      <p id="result-subtitle" style="margin:0;color:#6c533c;font-weight:700;"></p>
+      <div class="result-stars">
+        <span class="result-star" id="r-star-1">⭐</span>
+        <span class="result-star" id="r-star-2">⭐</span>
+        <span class="result-star" id="r-star-3">⭐</span>
+      </div>
+      <div class="result-metrics" style="grid-template-columns: repeat(4, 1fr);">
+        <div class="metric-box">
+          <div id="m-count" class="m-val">0 / 0</div>
+          <div class="m-lbl">答对 / 总题</div>
+        </div>
+        <div class="metric-box">
+          <div id="m-acc" class="m-val">0%</div>
+          <div class="m-lbl">正确率</div>
+        </div>
+        <div class="metric-box">
+          <div id="m-err" class="m-val">0%</div>
+          <div class="m-lbl">错误率</div>
+        </div>
+        <div class="metric-box">
+          <div id="m-mower" class="m-val">6 / 6</div>
+          <div class="m-lbl">防线完好</div>
+        </div>
+      </div>
+      <div id="wrong-review-box" class="wrong-review-box"></div>
+      <div id="unlock-banner" class="unlock-banner" style="display:none;">
+        <img id="unlock-img" src="" alt="" />
+        <div id="unlock-text">解锁新植物！</div>
+      </div>
+      <div class="modal-btns">
+        <button id="btn-res-map" class="btn btn-blue">🗺️ 返回地图</button>
+        <button id="btn-res-retry" class="btn btn-orange">🔄 再冲三星</button>
+        <button id="btn-res-next" class="btn btn-green">➡️ 下一单元</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 玩法指南弹窗 ================= -->
+  <div id="howto-modal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:560px;text-align:left;">
+      <h2 style="text-align:center;">🎮 超简单三步玩法指南</h2>
+      <div class="howto-steps">
+        <div class="howto-step">
+          <div class="step-num">1</div>
+          <div>
+            <h4>🌻 产阳光 & 防御植物免答题，阳光全自动收</h4>
+            <p><b>向日葵、坚果护盾墙、趣味大蒜</b>不用答题，只要阳光足够随时直接种！掉出来的 ☀️ 阳光会自动飞进左上角。</p>
+          </div>
+        </div>
+        <div class="howto-step">
+          <div class="step-num">2</div>
+          <div>
+            <h4>📚 答对 1 个单词 = 造 1 株攻击植物！（每局限 3 次提示）</h4>
+            <p>所有<b>攻击性植物</b>（豌豆射手、寒冰射手、樱桃炸弹、双发豌豆、火爆辣椒、西瓜重炮）都需要先答对底部单词获得 <b>🌱 可造次数 +1</b> 才能建造，答对同时还会魔法轰击僵尸 + 送 25 阳光！</p>
+          </div>
+        </div>
+        <div class="howto-step">
+          <div class="step-num">3</div>
+          <div>
+            <h4>⭐ 守防线、冲三星、解锁下一关</h4>
+            <p>每行最左边有 1 辆守护小推车（保命一次），小推车用完后再有僵尸冲进左边界就会失败！<b>防线越完整、英语正确率越高</b>，星级越高（最高 ⭐⭐⭐），通关即解锁下一单元！</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-btns" style="margin-top:16px;">
+        <button id="btn-close-howto" class="btn btn-green">我学会了，开始闯关！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 单词闪卡收集册弹窗 ================= -->
+  <div id="flashcards-modal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:760px;">
+      <h2>🃏 湘少版四上 · 单词闪卡收集册</h2>
+      <p style="margin:0 0 8px;color:#6c533c;font-size:13px;">
+        答对 1 次变 <b>🥉铜卡</b> · 答对 3 次变 <b>🥈银卡</b> · 拼写通关或答对 6 次升级 <b>👑金色闪卡</b>！（点击卡片听发音）
+      </p>
+      <div id="flashcards-tabs" class="fc-tabs"></div>
+      <div id="flashcards-grid" class="fc-grid"></div>
+      <div class="modal-btns" style="margin-top:14px;">
+        <button id="btn-close-flashcards" class="btn btn-green">太酷了，继续收集！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 选关难度弹窗 ================= -->
+  <div id="stage-select-modal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:540px;">
+      <h2 id="stage-select-title">Unit 1 · 选择挑战难度</h2>
+      <p id="stage-select-sub" style="margin:0 0 14px;color:#6c533c;font-size:14px;font-weight:700;"></p>
+      <div id="stage-select-list" class="stage-select-list"></div>
+      <div class="modal-btns" style="margin-top:16px;">
+        <button id="btn-close-stage-select" class="btn btn-ghost" style="color:#5c3d1e;border-color:#c9b48a;">返回地图</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 星星商店弹窗 ================= -->
+  <div id="shop-modal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:740px;">
+      <h2>🛒 星星商店（永久解锁王牌道具）</h2>
+      <p style="margin:0 0 10px;color:#6c533c;font-size:13px;font-weight:700;">
+        通关 1星得 <b>+1⭐</b> · 2星得 <b>+2⭐</b> · 3星得 <b>+3⭐</b>！买下即<b>永久解锁</b>，战斗中每 <b>3连击</b> 都会随机送你亲手投放！当前星星币：<b id="shop-coins" style="color:#d9480f;font-size:18px;">0</b> ⭐
+      </p>
+      <div id="shop-grid" class="shop-grid"></div>
+      <div class="modal-btns" style="margin-top:14px;">
+        <button id="btn-close-shop" class="btn btn-green">好啦，去闯关赚星星！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 游戏内卡通提示弹窗 ================= -->
+  <div id="tip-modal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:440px;">
+      <h2 id="tip-title">⭐ 提示</h2>
+      <p id="tip-body" style="font-size:16px;color:#5c3d1e;font-weight:700;line-height:1.6;margin:12px 0 20px;"></p>
+      <div class="modal-btns">
+        <button id="btn-tip-cancel" class="btn btn-ghost" style="color:#5c3d1e;border-color:#c9b48a;">先留在大地图</button>
+        <button id="btn-tip-ok" class="btn btn-green">🚀 好的，马上出发！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 植物图鉴弹窗 ================= -->
+  <div id="almanac-modal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:680px;">
+      <h2>📖 植物防御图鉴</h2>
+      <p style="margin:0;color:#6c533c;font-size:13px;">每通过对应英语单元即可解锁更强力的新植物！</p>
+      <div id="almanac-grid" class="almanac-grid"></div>
+      <div class="modal-btns">
+        <button id="btn-close-almanac" class="btn btn-green">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./audio.js?v=20261222_28"></script>
+  <script src="./game.js?v=20261222_28"></script>
+</body>
+</html>
