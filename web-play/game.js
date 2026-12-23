@@ -287,7 +287,7 @@
       );
     });
     tasks.push(
-      loadImage('../assets/art/backgrounds/lawn_campus.png').then((img) => {
+      loadImage('../assets/art/backgrounds/lawn_campus.jpg').then((img) => {
         LAWN_BG = img;
       })
     );
@@ -383,7 +383,7 @@
 
       card.innerHTML = `
         <div class="unit-cover">
-          <img src="${u.bg || '../assets/art/backgrounds/lawn_campus.png'}" alt="${u.title}" loading="lazy" />
+          <img src="${u.bg || '../assets/art/backgrounds/lawn_campus.jpg'}" alt="${u.title}" loading="lazy" />
           <div class="unit-ribbon" style="background:${u.themeColor}">
             <span>${u.unitCode}${u.hasBoss ? ' · 👑 BOSS' : ''}</span>
             <span>${u.words.length} 词</span>

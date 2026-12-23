@@ -12,7 +12,7 @@
       "unlockUnit": 1,
       "role": "sun",
       "desc": "定时生产阳光，答对英语题还会额外喷发双倍阳光！",
-      "img": "../assets/art/plants/sunflower.png"
+      "img": "../assets/art/plants/sunflower.jpg"
     },
     {
       "id": "peashooter",
@@ -26,7 +26,7 @@
       "unlockUnit": 1,
       "role": "shooter",
       "desc": "自动发射翠绿豌豆，英语充能后瞬间连发3颗超级暴击豆！",
-      "img": "../assets/art/plants/peashooter.png"
+      "img": "../assets/art/plants/peashooter.jpg"
     },
     {
       "id": "garlic",
@@ -38,7 +38,7 @@
       "unlockUnit": 1,
       "role": "garlic",
       "desc": "僵尸咬一口就会被蒜味熏晕，立刻换到相邻跑道！把僵尸都赶到火力最强那一行！",
-      "img": "../assets/art/plants/garlic.png"
+      "img": "../assets/art/plants/garlic.jpg"
     },
     {
       "id": "wallnut",
@@ -50,7 +50,7 @@
       "unlockUnit": 2,
       "role": "tank",
       "desc": "超高血量挡住僵尸脚步，为你争取充足的拼词思考时间！",
-      "img": "../assets/art/plants/wallnut.png"
+      "img": "../assets/art/plants/wallnut.jpg"
     },
     {
       "id": "snowpea",
@@ -65,7 +65,7 @@
       "unlockUnit": 3,
       "role": "ice",
       "desc": "发射冰霜豌豆冻结减速僵尸55%，慢动作拼词更轻松！",
-      "img": "../assets/art/plants/snowpea.png"
+      "img": "../assets/art/plants/snowpea.jpg"
     },
     {
       "id": "cherrybomb",
@@ -78,7 +78,7 @@
       "unlockUnit": 4,
       "role": "bomb",
       "desc": "落地瞬间3×3大范围爆裂清屏，危急关头一键救场！",
-      "img": "../assets/art/plants/cherrybomb.png"
+      "img": "../assets/art/plants/cherrybomb.jpg"
     },
     {
       "id": "repeater",
@@ -93,7 +93,7 @@
       "unlockUnit": 5,
       "role": "shooter",
       "desc": "每次连射两颗豌豆，英语连击狂热时火力全开！",
-      "img": "../assets/art/plants/repeater.png"
+      "img": "../assets/art/plants/repeater.jpg"
     },
     {
       "id": "jalapeno",
@@ -106,7 +106,7 @@
       "unlockUnit": 7,
       "role": "rowbomb",
       "desc": "点燃一整行烈焰冲击波，瞬间横扫整条跑道的僵尸！",
-      "img": "../assets/art/plants/jalapeno.png"
+      "img": "../assets/art/plants/jalapeno.jpg"
     },
     {
       "id": "melonpult",
@@ -121,7 +121,7 @@
       "unlockUnit": 9,
       "role": "splash",
       "desc": "投掷重型大西瓜，范围溅射重创护甲僵尸与终极Boss！",
-      "img": "../assets/art/plants/melonpult.png"
+      "img": "../assets/art/plants/melonpult.jpg"
     },
     {
       "id": "chomper",
@@ -133,7 +133,7 @@
       "unlockUnit": 1,
       "role": "chomper",
       "desc": "僵尸走近一口整个吞掉（除Boss外秒杀），嚼嚼消化8秒！",
-      "img": "../assets/art/plants/chomper.png"
+      "img": "../assets/art/plants/chomper.jpg"
     },
     {
       "id": "potatomine",
@@ -146,7 +146,7 @@
       "unlockUnit": 1,
       "role": "mine",
       "desc": "钻地3秒闪红灯就绪，僵尸踩上瞬间冲天炸飞！",
-      "img": "../assets/art/plants/potatomine.png"
+      "img": "../assets/art/plants/potatomine.jpg"
     },
     {
       "id": "threepeater",
@@ -160,7 +160,7 @@
       "unlockUnit": 1,
       "role": "threepeater",
       "desc": "三个萌脑袋同时向 上、中、下 3条跑道发射豌豆！",
-      "img": "../assets/art/plants/threepeater.png"
+      "img": "../assets/art/plants/threepeater.jpg"
     },
     {
       "id": "squash",
@@ -173,7 +173,7 @@
       "unlockUnit": 1,
       "role": "squash",
       "desc": "僵尸靠近立刻高高跳起，一屁股把整格僵尸直接压扁！",
-      "img": "../assets/art/plants/squash.png"
+      "img": "../assets/art/plants/squash.jpg"
     },
     {
       "id": "cactus",
@@ -187,7 +187,7 @@
       "unlockUnit": 1,
       "role": "pierce",
       "desc": "发射高速穿透尖刺，一发贯穿整条跑道所有僵尸！",
-      "img": "../assets/art/plants/cactus.png"
+      "img": "../assets/art/plants/cactus.jpg"
     },
     {
       "id": "torchwood",
@@ -199,7 +199,7 @@
       "unlockUnit": 1,
       "role": "torch",
       "desc": "穿过它的所有普通豌豆瞬间点燃，变成双倍伤害烈焰大火球！",
-      "img": "../assets/art/plants/torchwood.png"
+      "img": "../assets/art/plants/torchwood.jpg"
     },
     {
       "id": "starfruit",
@@ -213,7 +213,7 @@
       "unlockUnit": 1,
       "role": "starfruit",
       "desc": "同时朝5个方向爆射旋转金星，全屏弹幕美翻了！",
-      "img": "../assets/art/plants/starfruit.png"
+      "img": "../assets/art/plants/starfruit.jpg"
     },
     {
       "id": "hypnoshroom",
@@ -225,7 +225,7 @@
       "unlockUnit": 1,
       "role": "hypno",
       "desc": "僵尸咬一口冒粉色爱心被策反，掉头反咬其他僵尸！",
-      "img": "../assets/art/plants/hypnoshroom.png"
+      "img": "../assets/art/plants/hypnoshroom.jpg"
     }
   ],
   "zombies": {
@@ -234,7 +234,7 @@
       "hp": 140,
       "speed": 22,
       "damage": 20,
-      "img": "../assets/art/zombies/zombie_basic.png"
+      "img": "../assets/art/zombies/zombie_basic.jpg"
     },
     "cone": {
       "name": "路障僵尸",
@@ -242,7 +242,7 @@
       "speed": 21,
       "damage": 22,
       "armor": true,
-      "img": "../assets/art/zombies/zombie_cone.png"
+      "img": "../assets/art/zombies/zombie_cone.jpg"
     },
     "bucket": {
       "name": "美食铁锅僵尸",
@@ -250,14 +250,14 @@
       "speed": 19,
       "damage": 26,
       "armor": true,
-      "img": "../assets/art/zombies/zombie_bucket.png"
+      "img": "../assets/art/zombies/zombie_bucket.jpg"
     },
     "sport": {
       "name": "篮球疾跑僵尸",
       "hp": 260,
       "speed": 34,
       "damage": 24,
-      "img": "../assets/art/zombies/zombie_sport.png"
+      "img": "../assets/art/zombies/zombie_sport.jpg"
     },
     "animal": {
       "name": "大象重甲僵尸",
@@ -265,7 +265,7 @@
       "speed": 17,
       "damage": 30,
       "armor": true,
-      "img": "../assets/art/zombies/zombie_animal.png"
+      "img": "../assets/art/zombies/zombie_animal.jpg"
     },
     "boss": {
       "name": "宇航员机甲Boss",
@@ -274,7 +274,7 @@
       "damage": 40,
       "armor": true,
       "isBoss": true,
-      "img": "../assets/art/zombies/zombie_boss.png"
+      "img": "../assets/art/zombies/zombie_boss.jpg"
     }
   },
   "units": [
@@ -283,7 +283,7 @@
       "unitCode": "Unit 1",
       "title": "This is our school",
       "cnTitle": "这是我们的学校",
-      "bg": "../assets/art/backgrounds/bg_unit_01.png",
+      "bg": "../assets/art/backgrounds/bg_unit_01.jpg",
       "themeColor": "#4CAF50",
       "lawnTint": "rgba(120, 220, 120, 0.0)",
       "quizModes": ["choice", "fill"],
@@ -307,7 +307,7 @@
       "unitCode": "Unit 2",
       "title": "What time do you get up?",
       "cnTitle": "你几点起床？",
-      "bg": "../assets/art/backgrounds/bg_unit_02.png",
+      "bg": "../assets/art/backgrounds/bg_unit_02.jpg",
       "themeColor": "#FF9800",
       "lawnTint": "rgba(255, 190, 90, 0.08)",
       "quizModes": ["choice", "fill"],
@@ -331,7 +331,7 @@
       "unitCode": "Unit 3",
       "title": "I like dumplings",
       "cnTitle": "我喜欢饺子",
-      "bg": "../assets/art/backgrounds/bg_unit_03.png",
+      "bg": "../assets/art/backgrounds/bg_unit_03.jpg",
       "themeColor": "#E91E63",
       "lawnTint": "rgba(255, 150, 170, 0.0)",
       "quizModes": ["choice", "fill", "spell"],
@@ -354,7 +354,7 @@
       "unitCode": "Unit 4",
       "title": "Look at the elephant",
       "cnTitle": "看那头大象",
-      "bg": "../assets/art/backgrounds/bg_unit_04.png",
+      "bg": "../assets/art/backgrounds/bg_unit_04.jpg",
       "themeColor": "#8BC34A",
       "lawnTint": "rgba(100, 200, 90, 0.08)",
       "quizModes": ["choice", "fill", "spell"],
@@ -380,7 +380,7 @@
       "unitCode": "Unit 5",
       "title": "Can you play basketball?",
       "cnTitle": "你会打篮球吗？",
-      "bg": "../assets/art/backgrounds/bg_unit_05.png",
+      "bg": "../assets/art/backgrounds/bg_unit_05.jpg",
       "themeColor": "#FF5722",
       "lawnTint": "rgba(255, 130, 60, 0.07)",
       "quizModes": ["fill", "spell", "choice"],
@@ -405,7 +405,7 @@
       "unitCode": "Unit 6",
       "title": "What are those?",
       "cnTitle": "那些是什么？",
-      "bg": "../assets/art/backgrounds/bg_unit_06.png",
+      "bg": "../assets/art/backgrounds/bg_unit_06.jpg",
       "themeColor": "#00BCD4",
       "lawnTint": "rgba(60, 210, 230, 0.07)",
       "quizModes": ["fill", "spell"],
@@ -429,7 +429,7 @@
       "unitCode": "Unit 7",
       "title": "Whose watch is this?",
       "cnTitle": "这是谁的手表？",
-      "bg": "../assets/art/backgrounds/bg_unit_07.png",
+      "bg": "../assets/art/backgrounds/bg_unit_07.jpg",
       "themeColor": "#9C27B0",
       "lawnTint": "rgba(180, 120, 240, 0.08)",
       "quizModes": ["fill", "spell"],
@@ -453,7 +453,7 @@
       "unitCode": "Unit 8",
       "title": "Don't talk in the library",
       "cnTitle": "不要在图书馆说话",
-      "bg": "../assets/art/backgrounds/bg_unit_08.png",
+      "bg": "../assets/art/backgrounds/bg_unit_08.jpg",
       "themeColor": "#3F51B5",
       "lawnTint": "rgba(100, 130, 230, 0.10)",
       "quizModes": ["fill", "spell"],
@@ -479,7 +479,7 @@
       "unitCode": "Unit 9",
       "title": "Welcome to my home!",
       "cnTitle": "欢迎来到我家！",
-      "bg": "../assets/art/backgrounds/bg_unit_09.png",
+      "bg": "../assets/art/backgrounds/bg_unit_09.jpg",
       "themeColor": "#FF7043",
       "lawnTint": "rgba(255, 160, 110, 0.09)",
       "quizModes": ["fill", "spell"],
@@ -503,7 +503,7 @@
       "unitCode": "Unit 10",
       "title": "What's her job?",
       "cnTitle": "她的工作是什么？",
-      "bg": "../assets/art/backgrounds/bg_unit_10.png",
+      "bg": "../assets/art/backgrounds/bg_unit_10.jpg",
       "themeColor": "#673AB7",
       "lawnTint": "rgba(80, 60, 180, 0.14)",
       "quizModes": ["fill", "spell"],
