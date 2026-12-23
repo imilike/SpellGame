@@ -1396,14 +1396,28 @@
       battle.sun += 25;
       launchQuizReward(word);
 
-      // Plant Evolution + Free Manual Ace Card on every 3rd combo!
-      let evolved = false;
+      // 3-Combo always grants a free unlocked Ace Item!
       if (battle.combo % 3 === 0) {
-        evolved = tryEvolvePlant();
         grantAceCard();
       }
 
-      // Auto-deploy plant onto the weakest/most urgent lane (or Sunflower if sun is low)
+      // 80% deploy new plant on empty turf (100% priority if any lane with zombies has 0 defenders),
+      // 20% evolve an existing plant!
+      const hasUndefendedZombieLane = battle.zombies.some(
+        (z) =>
+          !z.hypnotized &&
+          z.hp > 0 &&
+          !battle.plants.some((p) => p.row === z.row && ['shooter', 'ice', 'splash', 'threepeater', 'pierce', 'starfruit'].includes(p.cfg.role))
+      );
+      const canEvolveNow =
+        !hasUndefendedZombieLane &&
+        battle.plants.filter((p) => ['shooter', 'ice', 'splash', 'threepeater', 'pierce', 'starfruit'].includes(p.cfg.role) && (p.level || 1) < 3).length >= 2;
+
+      let evolved = false;
+      if (canEvolveNow && Math.random() < 0.2) {
+        evolved = tryEvolvePlant();
+      }
+
       if (!evolved && battle.autoPlant) {
         autoDeployPlantOnWeakestLane();
       }
