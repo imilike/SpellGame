@@ -1776,7 +1776,8 @@
     }
 
     if (!isCrit) {
-      spawnFloat(z.x + (Math.random() * 18 - 9), z.y - 32, `-${dmg}`, slow ? '#74c0fc' : '#ffffff', 14);
+      const showDmg = Math.max(1, Math.round(finalDmg));
+      spawnFloat(z.x + (Math.random() * 18 - 9), z.y - 32, `-${showDmg}`, slow ? '#74c0fc' : '#ffffff', 14);
     }
 
     if (z.hp <= 0) {
@@ -2237,9 +2238,13 @@
         if (enemyZ) {
           z.eating = true;
           z.phase += dt * 7.5;
-          damageZombie(enemyZ, 55 * dt, false);
-          z.hp -= 28 * dt;
-          if (Math.random() < 0.1) spawnParticles(enemyZ.x, enemyZ.y - 10, '#f783ac', 2, 65);
+          z.biteTimer = (z.biteTimer || 0) - dt;
+          if (z.biteTimer <= 0) {
+            z.biteTimer = 0.35;
+            damageZombie(enemyZ, 22, false);
+            z.hp -= 10;
+            spawnParticles(enemyZ.x, enemyZ.y - 10, '#f783ac', 4, 70);
+          }
         } else {
           z.eating = false;
           z.phase += dt * 4.5;
