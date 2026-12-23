@@ -365,7 +365,7 @@ html, body {
 }
 
 .battle-hud {
-  height: 70px;
+  height: 74px;
   background: linear-gradient(180deg, #7f4b23 0%, #4d2911 100%);
   border-bottom: 4px solid #351908;
   display: flex;
@@ -391,9 +391,9 @@ html, body {
 .plant-card {
   position: relative;
   flex: 1 1 0;
-  min-width: 42px;
-  max-width: 62px;
-  height: 56px;
+  min-width: 44px;
+  max-width: 64px;
+  height: 60px;
   border-radius: 10px;
   background: linear-gradient(180deg, #f5f0cf 0%, #d9cd96 100%);
   border: 2.5px solid #6b3f1a;
@@ -402,14 +402,14 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 2px 1px 2px;
+  padding: 2px 1px 3px;
   transition: transform 0.12s ease, border-color 0.12s ease;
   overflow: hidden;
 }
 
 .plant-card img {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   object-fit: contain;
   pointer-events: none;
 }
@@ -621,12 +621,14 @@ html, body {
 }
 
 .plant-card .card-cost {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
   color: #4f2c0b;
-  background: rgba(255, 255, 255, 0.78);
-  padding: 0 6px;
-  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 1px 4px;
+  border-radius: 5px;
 }
 
 .plant-card.has-charges {
