@@ -3294,10 +3294,11 @@
     bindUI();
     syncDifficultyUI();
     updateMuteButtons();
-    const res = await fetch('../assets/config/units.json');
+    const res = await fetch('../assets/config/units.json?v=20261223_3');
     CONFIG = await res.json();
     renderMap();
     await preloadArt();
+    if (battle.active) renderPlantCards();
   }
 
   init();
