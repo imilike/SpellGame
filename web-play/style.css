@@ -365,16 +365,98 @@ html, body {
 }
 
 .battle-hud {
-  height: 82px;
+  height: 70px;
   background: linear-gradient(180deg, #7f4b23 0%, #4d2911 100%);
   border-bottom: 4px solid #351908;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 6px 14px;
-  gap: 10px;
+  justify-content: center;
+  padding: 5px 10px;
   z-index: 10;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+  flex-shrink: 0;
+}
+
+.plant-cards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  max-width: 1260px;
+  padding: 0;
+  overflow: visible;
+}
+
+.plant-card {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 42px;
+  max-width: 62px;
+  height: 56px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #f5f0cf 0%, #d9cd96 100%);
+  border: 2.5px solid #6b3f1a;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 1px 2px;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+  overflow: hidden;
+}
+
+.plant-card img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Floating Left/Right HUD inside stage-wrap (uses top margin without shrinking lawn) */
+.stage-float-bar {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.float-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  pointer-events: auto;
+}
+
+.mini-pill {
+  height: 38px;
+  padding: 0 11px;
+  border-radius: 12px;
+  font-weight: 900;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.32);
+}
+
+.sun-pill {
+  background: linear-gradient(180deg, #fff5b8 0%, #ffd43b 100%);
+  border: 2.5px solid #7d4512;
+  color: #592e08;
+}
+
+.star-pill {
+  background: linear-gradient(180deg, #fff3bf 0%, #ffa94d 100%);
+  border: 2.5px solid #a84300;
+  color: #592200;
 }
 
 .hud-left {
@@ -469,14 +551,6 @@ html, body {
   display: block;
 }
 
-.plant-cards {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  overflow-x: auto;
-  padding: 2px 0;
-}
-
 .ace-tray {
   display: flex;
   align-items: center;
@@ -526,24 +600,6 @@ html, body {
   padding: 1px 5px;
   border-radius: 6px;
   line-height: 1.1;
-}
-
-.plant-card {
-  position: relative;
-  width: 56px;
-  height: 62px;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #f5f0cf 0%, #d9cd96 100%);
-  border: 2.5px solid #6b3f1a;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 2px 1px 2px;
-  transition: transform 0.12s ease, border-color 0.12s ease;
-  flex-shrink: 0;
-  overflow: hidden;
 }
 
 .plant-card:hover:not(.disabled) { transform: translateY(-2px); }
@@ -761,7 +817,7 @@ html, body {
 
 .banner-toast {
   position: absolute;
-  top: 16px;
+  top: 52px;
   left: 50%;
   transform: translateX(-50%) scale(0.9);
   background: linear-gradient(180deg, rgba(255, 224, 102, 0.96), rgba(240, 140, 0, 0.96));

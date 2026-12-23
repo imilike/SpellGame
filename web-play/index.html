@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>植物大战僵尸 · 湘少版四年级上册英语大冒险</title>
-  <link rel="stylesheet" href="./style.css?v=20261223_2" />
+  <link rel="stylesheet" href="./style.css?v=20261223_4" />
 </head>
 <body>
   <!-- ================= 10 关大地图主界面 ================= -->
@@ -36,48 +36,44 @@
 
   <!-- ================= 战斗主界面 ================= -->
   <section id="battle-screen" class="screen">
+    <!-- 顶部 100% 专属植物通栏（平板一屏全显，零滚动条） -->
     <div class="battle-hud">
-      <div class="hud-left">
-        <div class="sun-box">
-          <div class="sun-icon">☀️</div>
-          <div class="sun-val" id="sun-count">150</div>
-        </div>
-        <div class="star-coin-box" title="当前可用星星币，点击右侧灰色道具卡可直接花星星永久解锁！">
-          <div class="sc-icon">⭐</div>
-          <div class="sc-val" id="battle-star-coins">0</div>
-        </div>
-        <div id="plant-cards" class="plant-cards" title="点击灰色卡片花星星解锁；3连击抽中后右下角出现数字即可点击亲手投放！"></div>
-      </div>
-
-      <div class="hud-right">
-        <div class="stat-pill" title="本局实时英语答题统计">
-          <span class="st-ok">✅ <b id="hud-correct">0</b></span>
-          <span class="st-err">❌ <b id="hud-wrong">0</b></span>
-          <span class="st-acc">🎯 <b id="hud-acc">--</b></span>
-          <span class="st-err-rate">⚠️ <b id="hud-err-rate">--</b></span>
-        </div>
-
-        <div class="wave-box">
-          <div class="wave-label">
-            <span id="battle-unit-label">Unit 1</span>
-            <span id="wave-progress-text">0 / 10</span>
-          </div>
-          <div class="wave-track">
-            <div id="wave-fill" class="wave-fill"></div>
-          </div>
-        </div>
-
-        <div id="combo-badge" class="combo-badge">
-          <div id="combo-num" class="cb-num">0</div>
-          <div id="combo-lbl" class="cb-lbl">COMBO</div>
-        </div>
-
-        <button id="btn-mute-battle" class="btn btn-ghost">🔊</button>
-        <button id="btn-exit-battle" class="btn btn-orange">🗺️ 地图</button>
-      </div>
+      <div id="plant-cards" class="plant-cards" title="点击灰色卡片花星星解锁；3连击抽中后右下角出现数字即可点击亲手投放！"></div>
     </div>
 
     <div class="stage-wrap">
+      <!-- 左右上角悬浮状态条（落在草坪上方留白，0 压缩草坪高度） -->
+      <div class="stage-float-bar">
+        <div class="float-group">
+          <div class="mini-pill sun-pill" title="当前阳光">☀️ <b id="sun-count">150</b></div>
+          <div class="mini-pill star-pill" title="当前可用星星币">⭐ <b id="battle-star-coins">0</b></div>
+          <div class="wave-box">
+            <div class="wave-label">
+              <span id="battle-unit-label">Unit 1</span>
+              <span id="wave-progress-text">0 / 40</span>
+            </div>
+            <div class="wave-track">
+              <div id="wave-fill" class="wave-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="float-group">
+          <div class="stat-pill" title="本局实时英语答题统计">
+            <span class="st-ok">✅ <b id="hud-correct">0</b></span>
+            <span class="st-err">❌ <b id="hud-wrong">0</b></span>
+            <span class="st-acc">🎯 <b id="hud-acc">--</b></span>
+            <span class="st-err-rate">⚠️ <b id="hud-err-rate">--</b></span>
+          </div>
+          <div id="combo-badge" class="combo-badge">
+            <div id="combo-num" class="cb-num">0</div>
+            <div id="combo-lbl" class="cb-lbl">COMBO</div>
+          </div>
+          <button id="btn-mute-battle" class="btn btn-ghost btn-sm">🔊</button>
+          <button id="btn-exit-battle" class="btn btn-orange btn-sm">🗺️ 地图</button>
+        </div>
+      </div>
+
       <canvas id="game-canvas" width="1280" height="540"></canvas>
       <div id="banner-toast" class="banner-toast">准备迎接第一波僵尸！</div>
       <!-- 答对瞬间中央单词强化教学奖励卡 -->
@@ -253,7 +249,7 @@
     </div>
   </div>
 
-  <script src="./audio.js?v=20261223_3"></script>
-  <script src="./game.js?v=20261223_3"></script>
+  <script src="./audio.js?v=20261223_4"></script>
+  <script src="./game.js?v=20261223_4"></script>
 </body>
 </html>
