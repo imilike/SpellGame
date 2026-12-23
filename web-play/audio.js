@@ -10,8 +10,21 @@ class SoundEngine {
     this.bgmStep = 0;
     this.feverMode = false;
     this.currentAudio = null;
+    this.currentSource = null;
     this.audioCache = {};
+    this.bufferCache = {};
+    this._playSeq = 0;
     this._initVoices();
+    this._bindUnlock();
+  }
+
+  _bindUnlock() {
+    const unlock = () => {
+      this._ensureCtx();
+    };
+    window.addEventListener('touchstart', unlock, { passive: true });
+    window.addEventListener('pointerdown', unlock, { passive: true });
+    window.addEventListener('click', unlock, { passive: true });
   }
 
   _initVoices() {
@@ -40,13 +53,65 @@ class SoundEngine {
     return this.ctx;
   }
 
-  _playRealMp3(url, rate = 1.0, onEnded = null, fallbackText = null) {
-    if (this.muted) return;
-    try {
-      if (this.currentAudio) {
+  _stopCurrentSpeech() {
+    this._playSeq++;
+    if (this.currentSource) {
+      try {
+        this.currentSource.onended = null;
+        this.currentSource.stop();
+      } catch (_) {}
+      this.currentSource = null;
+    }
+    if (this.currentAudio) {
+      try {
+        this.currentAudio.onended = null;
         this.currentAudio.pause();
         this.currentAudio.currentTime = 0;
+      } catch (_) {}
+      this.currentAudio = null;
+    }
+  }
+
+  // Plays real human MP3 via Web Audio AudioContext (100% immune to iPad/mobile Safari async autoplay blocks!)
+  async _playRealMp3(url, rate = 1.0, onEnded = null, fallbackText = null) {
+    if (this.muted) return;
+    this._stopCurrentSpeech();
+    const mySeq = this._playSeq;
+    const ctx = this._ensureCtx();
+
+    if (ctx) {
+      try {
+        let buf = this.bufferCache[url];
+        if (!buf) {
+          const resp = await fetch(url);
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const arr = await resp.arrayBuffer();
+          buf = await ctx.decodeAudioData(arr);
+          this.bufferCache[url] = buf;
+        }
+        if (mySeq !== this._playSeq || this.muted) return;
+        if (ctx.state === 'suspended') await ctx.resume();
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.playbackRate.value = rate;
+        const gain = ctx.createGain();
+        gain.gain.value = 1.15;
+        src.connect(gain);
+        gain.connect(ctx.destination);
+        src.onended = () => {
+          if (this.currentSource === src) this.currentSource = null;
+          if (mySeq === this._playSeq && onEnded) onEnded();
+        };
+        this.currentSource = src;
+        src.start(0);
+        return;
+      } catch (_) {
+        // Fallback to HTML5 Audio element below
       }
+    }
+
+    try {
+      if (mySeq !== this._playSeq || this.muted) return;
       let audio = this.audioCache[url];
       if (!audio) {
         audio = new Audio(url);
@@ -57,7 +122,7 @@ class SoundEngine {
       audio.playbackRate = rate;
       audio.preservesPitch = true;
       audio.onended = () => {
-        if (onEnded) onEnded();
+        if (mySeq === this._playSeq && onEnded) onEnded();
       };
       this.currentAudio = audio;
       const p = audio.play();
@@ -133,14 +198,14 @@ class SoundEngine {
   speakBilingualTeach(word, cnMeaning) {
     if (this.muted || !word) return;
     const clean = word.trim().toLowerCase().replace(/[^a-z ]/g, '').replace(/\s+/g, '_');
-    const rate = this.slowMode ? 0.78 : 0.96;
+    const rate = this.slowMode ? 0.78 : 1.0;
     this._playRealMp3(
       `../assets/audio/words/${clean}.mp3`,
       rate,
       () => {
         setTimeout(() => {
-          this.speakChinese(cnMeaning);
-        }, 160);
+          this._playRealMp3(`../assets/audio/cn/${clean}.mp3`, 1.0, null, null);
+        }, 180);
       },
       word
     );
