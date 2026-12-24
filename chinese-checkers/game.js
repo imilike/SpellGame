@@ -111,7 +111,7 @@
         playerCount: 2,
         mode: 'ai',          // 'ai' | 'local'
         difficulty: 'normal', // 'easy' | 'normal' | 'hard'
-        jumpRule: 'classic', // 'classic' | 'long'
+        jumpRule: 'long',    // 'long' (中国跳棋对称大跳，含邻跳) | 'classic' (纯邻跳)
       };
 
       // State

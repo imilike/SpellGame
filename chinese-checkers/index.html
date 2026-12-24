@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>跳跳棋 · Chinese Checkers</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261224_1">
 </head>
 <body>
   <div class="app-shell">
@@ -14,7 +14,7 @@
         <span class="brand-icon" aria-hidden="true">✦</span>
         <div>
           <h1>跳跳棋</h1>
-          <span class="subtitle" id="rule-badge">经典邻跳 · 2人对战</span>
+          <span class="subtitle" id="rule-badge">远距大跳 · 2人对战</span>
         </div>
       </div>
 
@@ -109,10 +109,10 @@
         <div class="field-group">
           <label class="field-label">跳跃规则</label>
           <div class="segmented" id="seg-rule">
-            <button type="button" data-value="classic" class="active">经典邻跳</button>
-            <button type="button" data-value="long">远距大跳</button>
+            <button type="button" data-value="long" class="active">远距大跳（中国规则）</button>
+            <button type="button" data-value="classic">纯邻跳</button>
           </div>
-          <p class="field-hint" id="rule-desc">经典规则：跳过相邻的一颗棋子落到其正后方空位，支持连续跳跃。</p>
+          <p class="field-hint" id="rule-desc">远距大跳：沿直线跳过对称距离的单颗棋子（两侧空格数相同，含相邻跳），支持连续跳跃！</p>
         </div>
       </div>
 
@@ -136,7 +136,7 @@
     </div>
   </div>
 
-  <script src="audio.js"></script>
-  <script src="game.js"></script>
+  <script src="audio.js?v=20261224_1"></script>
+  <script src="game.js?v=20261224_1"></script>
 </body>
 </html>
