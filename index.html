@@ -2,11 +2,290 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0; url=./web-play/" />
-  <title>植物大战僵尸 · 湘少版四年级上册英语大冒险</title>
-  <script>window.location.replace('./web-play/');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>亲子益智游戏大厅 · 英语大冒险 &amp; 跳跳棋</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at 20% 20%, #234d2c 0%, #142a22 50%, #0d1824 100%);
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hub {
+      max-width: 1040px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 28px 22px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 26px;
+    }
+    .hub-header {
+      text-align: center;
+    }
+    .hub-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 212, 59, 0.16);
+      border: 1px solid rgba(255, 212, 59, 0.45);
+      color: #ffe066;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hub-header h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+    .hub-header p {
+      margin-top: 8px;
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    @media (max-width: 720px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+
+    .game-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      border-radius: 24px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.07);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .game-card:hover, .game-card:active {
+      transform: translateY(-4px);
+      border-color: rgba(255, 212, 59, 0.85);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.52);
+    }
+
+    .card-cover {
+      position: relative;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .cover-pvz {
+      background: linear-gradient(135deg, #2b7a3d 0%, #1d4e2c 100%);
+    }
+    .cover-pvz .bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.58;
+      filter: saturate(1.15);
+    }
+    .cover-pvz .hero-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+    }
+    .cover-pvz .hero-row img {
+      height: 118px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 14px rgba(0,0,0,0.45));
+      border-radius: 16px;
+      background: rgba(255,255,255,0.88);
+      padding: 6px;
+    }
+    .cover-pvz .hero-row img.main-hero {
+      height: 136px;
+    }
+
+    .cover-checkers {
+      background: radial-gradient(circle at 50% 45%, #3b2d22 0%, #1c1614 100%);
+    }
+    .star-svg {
+      width: 176px;
+      height: 176px;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.55));
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 3;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      backdrop-filter: blur(6px);
+    }
+
+    .card-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+    .card-title {
+      font-size: 22px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      flex: 1;
+    }
+    .card-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+    }
+    .play-btn {
+      margin-top: 8px;
+      text-align: center;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+    .btn-pvz {
+      background: linear-gradient(180deg, #40c057 0%, #2b8a3e 100%);
+      box-shadow: 0 6px 16px rgba(43, 138, 62, 0.45);
+    }
+    .btn-checkers {
+      background: linear-gradient(180deg, #f59f00 0%, #d9480f 100%);
+      box-shadow: 0 6px 16px rgba(217, 72, 15, 0.42);
+    }
+  </style>
 </head>
-<body style="background:#1b2e1b;color:#fff;font-family:sans-serif;display:grid;place-items:center;height:100vh;margin:0;">
-  <p>正在进入游戏… 如果没有自动跳转，请点击 <a href="./web-play/" style="color:#ffd43b;">立即开始</a></p>
+<body>
+  <main class="hub">
+    <header class="hub-header">
+      <div class="hub-badge">🎮 平板 · 电脑通用益智小游戏</div>
+      <h1>选择今天要玩的游戏</h1>
+      <p>学英语、练思维，点一下卡片直接开玩</p>
+    </header>
+
+    <section class="cards">
+      <!-- 1. 植物大战僵尸 · 四年级英语大冒险 -->
+      <a class="game-card" href="./web-play/">
+        <div class="card-cover cover-pvz">
+          <span class="card-tag">📚 湘少版四年级上册</span>
+          <img class="bg-img" src="./assets/art/backgrounds/bg_unit_01.webp" alt="" />
+          <div class="hero-row">
+            <img src="./assets/art/plants/sunflower.webp" alt="向日葵" />
+            <img class="main-hero" src="./assets/art/plants/peashooter.webp" alt="豌豆射手" />
+            <img src="./assets/art/plants/starfruit.webp" alt="杨桃" />
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">🌻 植物大战僵尸 · 英语大冒险</div>
+          <p class="card-desc">
+            10 单元同步课文单词，1星翻译 → 2星填空 → 3星拼写 → 无尽模式。中英文真人发音，攒星星解锁 17 种炫酷植物！
+          </p>
+          <div class="card-pills">
+            <span class="pill">🔊 中英真人发声</span>
+            <span class="pill">⭐ 星星商店</span>
+            <span class="pill">♾️ 无尽模式</span>
+          </div>
+          <div class="play-btn btn-pvz">▶ 开始英语大冒险</div>
+        </div>
+      </a>
+
+      <!-- 2. 跳跳棋 · Chinese Checkers -->
+      <a class="game-card" href="./chinese-checkers/">
+        <div class="card-cover cover-checkers">
+          <span class="card-tag">🧠 经典思维棋盘</span>
+          <svg class="star-svg" viewBox="0 0 200 200" aria-hidden="true">
+            <polygon points="100,14 126,60 178,60 152,100 178,140 126,140 100,186 74,140 22,140 48,100 22,60 74,60"
+              fill="#e9c893" stroke="#8d5b2d" stroke-width="5" stroke-linejoin="round" />
+            <!-- Top Red -->
+            <circle cx="100" cy="34" r="6.5" fill="#e03131" />
+            <circle cx="92" cy="48" r="6.5" fill="#e03131" />
+            <circle cx="108" cy="48" r="6.5" fill="#e03131" />
+            <!-- Bottom Green -->
+            <circle cx="100" cy="166" r="6.5" fill="#2f9e44" />
+            <circle cx="92" cy="152" r="6.5" fill="#2f9e44" />
+            <circle cx="108" cy="152" r="6.5" fill="#2f9e44" />
+            <!-- Top-Left Yellow -->
+            <circle cx="42" cy="70" r="6.5" fill="#f59f00" />
+            <circle cx="56" cy="70" r="6.5" fill="#f59f00" />
+            <circle cx="49" cy="83" r="6.5" fill="#f59f00" />
+            <!-- Top-Right Blue -->
+            <circle cx="158" cy="70" r="6.5" fill="#1971c2" />
+            <circle cx="144" cy="70" r="6.5" fill="#1971c2" />
+            <circle cx="151" cy="83" r="6.5" fill="#1971c2" />
+            <!-- Bottom-Left Purple -->
+            <circle cx="42" cy="130" r="6.5" fill="#7048e8" />
+            <circle cx="56" cy="130" r="6.5" fill="#7048e8" />
+            <circle cx="49" cy="117" r="6.5" fill="#7048e8" />
+            <!-- Bottom-Right Orange -->
+            <circle cx="158" cy="130" r="6.5" fill="#f76707" />
+            <circle cx="144" cy="130" r="6.5" fill="#f76707" />
+            <circle cx="151" cy="117" r="6.5" fill="#f76707" />
+            <!-- Center holes -->
+            <circle cx="100" cy="100" r="5" fill="#b0834d" />
+            <circle cx="84" cy="100" r="5" fill="#b0834d" />
+            <circle cx="116" cy="100" r="5" fill="#b0834d" />
+            <circle cx="92" cy="86" r="5" fill="#b0834d" />
+            <circle cx="108" cy="86" r="5" fill="#b0834d" />
+            <circle cx="92" cy="114" r="5" fill="#b0834d" />
+            <circle cx="108" cy="114" r="5" fill="#b0834d" />
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">✦ 跳跳棋 · Chinese Checkers</div>
+          <p class="card-desc">
+            支持 2/3/4/6 人同屏或人机智能对战，可切换“经典邻跳”与“远距大跳”，带连跳轨迹预览、悔棋和走法提示！
+          </p>
+          <div class="card-pills">
+            <span class="pill">🤖 人机 / 本地多人</span>
+            <span class="pill">✨ 连跳轨迹预览</span>
+            <span class="pill">💡 提示 &amp; 悔棋</span>
+          </div>
+          <div class="play-btn btn-checkers">▶ 开始玩跳跳棋</div>
+        </div>
+      </a>
+    </section>
+  </main>
 </body>
 </html>
